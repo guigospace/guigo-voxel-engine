@@ -1,0 +1,682 @@
+{
+ "caixa": {
+  "position": "e0fb6576238a33ddf6d0205188ba50661a3ea9ac",
+  "normal": "6e64fdb7cee113a2690a9d7a9659b41274b2e3f5",
+  "color": "c7827f3050880b1b995733a1241d75a9c0741d99",
+  "index": "d8be18ec1dd0338e151e364830604bcffbada410:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":36,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "elipsoide": {
+  "position": "fe311d6a3ee22295a8037ae09e201d80df00d6f0",
+  "normal": "25cf29fa1090265a8fcf98be3a28e118945f615a",
+  "color": "53fef8bc1be073acf9c5482a8db150e8d99c0ea6",
+  "index": "74b9a243491c9014cb90f463ba15cb97018a1ed2:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1644,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "elipsoide_deformar": {
+  "position": "a07f2cb2054472cd6dbdc5ca1f80ba99c86a3a07",
+  "normal": "b422d8675abb1fe9cd0123dfc5a857a1026f2238",
+  "color": "f057b038dd07f15cb05c3ecc51f58b70e3554ac0",
+  "index": "57354e3970a3ac4ed211be41f2966462cef144cf:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1608,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "cilindro_raio_constante": {
+  "position": "b5cc0b3ff0cb8655f15a7c503ea1d78cb6ec34d6",
+  "normal": "ea234ae0df6111bcad0d9487fc40c08145c0918e",
+  "color": "5cdfe9a876f4fa5e73e02c47d867df3197117c01",
+  "index": "2d6a66ce1fa53940942dbad841a04a7cb4350ab2:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1908,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "cilindro_raio_funcao": {
+  "position": "8c7d651c54b4b45a2cef9177fd52f1137b822233",
+  "normal": "0f80f8bae1c7be1b7b55177d490b1c8ed8b5d9fa",
+  "color": "0ecdc92c0912b3f0796535f9b2707af1562180b7",
+  "index": "0260efa94ae5938187160bfaebc42b4690e06646:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":0,\"materialIndex\":0},{\"start\":0,\"count\":2286,\"materialIndex\":1}]",
+  "tamanho": 0.025
+ },
+ "linha": {
+  "position": "a5c2bb307a684ddabbd713fd30d6342b41629b23",
+  "normal": "94c34f04f91d8e0ed558e8620f92e0c76d2f7811",
+  "color": "f4b6b8908de6e1430b47421e1edcb1f2034bbbdf",
+  "index": "b75acb31768729134f94f46f7b35519ffff221d3:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1140,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "mista": {
+  "position": "526d25fd4cc6981aec24997258d601f290031d7f",
+  "normal": "9fbe9fc938752ab05d87ad9afbed71704b74803a",
+  "color": "c6a0a6b2d27ef99db4573b96e4bc23c15c7ff5fe",
+  "index": "7a82125c44cfdb4fc204e30d9c3cba409b4fa31a:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":2478,\"materialIndex\":0},{\"start\":2478,\"count\":30,\"materialIndex\":1}]",
+  "tamanho": 0.025
+ },
+ "reduzir_2_contagem": 119,
+ "reduzir_2": {
+  "position": "282394b0e4cb65896f9478f8df77e884af5d9bb5",
+  "normal": "c1b1bad8710067a7b8a69a55ed30682577b07b66",
+  "color": "ba6f544cf9860b96514b70041305ca2eb96a170d",
+  "index": "ab53e590f302c705e088e2ce3801ff2a8db8920d:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":852,\"materialIndex\":0},{\"start\":852,\"count\":30,\"materialIndex\":1}]",
+  "tamanho": 0.05
+ },
+ "reduzir_4_contagem": 20,
+ "reduzir_4": {
+  "position": "89cc9d708591ffc707c13e8e47ace190c57fa0f5",
+  "normal": "27cc2fefbfc6ff0766c646760e8f6e59130e3f42",
+  "color": "d83883c68e1faf1ad6b56da869d6c34f43e95e16",
+  "index": "3e7506e3fab4ed72451a8701593550a11150264c:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":186,\"materialIndex\":0}]",
+  "tamanho": 0.1
+ },
+ "reduzir_2_cheio_0.6": {
+  "position": "cedb5191a1638294d9761cf5008ef5d585e1d9ae",
+  "normal": "49b3f02ff9d2fd2c6275fabec8656d379cd2f9d6",
+  "color": "ea59eb89633de9aa2894ee6cd39646a1ef2a8d37",
+  "index": "7516e060c163e08313e5c7763c28f64aab37c489:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":612,\"materialIndex\":0},{\"start\":612,\"count\":30,\"materialIndex\":1}]",
+  "tamanho": 0.05
+ },
+ "geometria_origem_base_q40": {
+  "position": "a07f2cb2054472cd6dbdc5ca1f80ba99c86a3a07",
+  "normal": "b422d8675abb1fe9cd0123dfc5a857a1026f2238",
+  "color": "f057b038dd07f15cb05c3ecc51f58b70e3554ac0",
+  "index": "57354e3970a3ac4ed211be41f2966462cef144cf:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1608,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_base_q40_deslocamento": [
+  0,
+  -4,
+  0
+ ],
+ "geometria_origem_base_q0": {
+  "position": "c4ee1af56f0c55ae1694141ed9dfd70f8fe1809f",
+  "normal": "29a8b08110824b65943855e6ff761d2a81748a1c",
+  "color": "0b485f4ba9351a53b6e3d0b66a31320d6a43074b",
+  "index": "0f9625a0208fed358d923a5b06ffd752c89b3924:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1794,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_base_q0_deslocamento": [
+  0,
+  -4,
+  0
+ ],
+ "geometria_origem_base_q8": {
+  "position": "45f942192f48069d920e4c038848d9c049b51434",
+  "normal": "8fa6f88da0a98fcb15fb08777824a97aef33e227",
+  "color": "06e0a692e43e67911643bc4e7d0a7142065d11e5",
+  "index": "5c3d9471059ca3339152f6cb7dbc44ea826f62c6:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1326,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_base_q8_deslocamento": [
+  0,
+  -4,
+  0
+ ],
+ "geometria_origem_centro_q40": {
+  "position": "0482b8d67fc60d6ddea18d44a311d3cf6fd0c961",
+  "normal": "b422d8675abb1fe9cd0123dfc5a857a1026f2238",
+  "color": "f057b038dd07f15cb05c3ecc51f58b70e3554ac0",
+  "index": "57354e3970a3ac4ed211be41f2966462cef144cf:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1608,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_centro_q40_deslocamento": [
+  0,
+  1,
+  0
+ ],
+ "geometria_origem_centro_q0": {
+  "position": "f90e7825daf2f371bcf0262b164699a45ba27bdc",
+  "normal": "29a8b08110824b65943855e6ff761d2a81748a1c",
+  "color": "0b485f4ba9351a53b6e3d0b66a31320d6a43074b",
+  "index": "0f9625a0208fed358d923a5b06ffd752c89b3924:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1794,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_centro_q0_deslocamento": [
+  0,
+  1,
+  0
+ ],
+ "geometria_origem_centro_q8": {
+  "position": "fd399542e9555897f6a78b0dbae906f1f9cff668",
+  "normal": "8fa6f88da0a98fcb15fb08777824a97aef33e227",
+  "color": "06e0a692e43e67911643bc4e7d0a7142065d11e5",
+  "index": "5c3d9471059ca3339152f6cb7dbc44ea826f62c6:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1326,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_centro_q8_deslocamento": [
+  0,
+  1,
+  0
+ ],
+ "geometria_origem_nenhuma_q40": {
+  "position": "069eea23e40f3d3126c3184265901fde168828d2",
+  "normal": "b422d8675abb1fe9cd0123dfc5a857a1026f2238",
+  "color": "f057b038dd07f15cb05c3ecc51f58b70e3554ac0",
+  "index": "57354e3970a3ac4ed211be41f2966462cef144cf:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1608,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_nenhuma_q40_deslocamento": [
+  0,
+  0,
+  0
+ ],
+ "geometria_origem_nenhuma_q0": {
+  "position": "4dfeabaaeb7847e890e92f6bb833d2f52928610b",
+  "normal": "29a8b08110824b65943855e6ff761d2a81748a1c",
+  "color": "0b485f4ba9351a53b6e3d0b66a31320d6a43074b",
+  "index": "0f9625a0208fed358d923a5b06ffd752c89b3924:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1794,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_nenhuma_q0_deslocamento": [
+  0,
+  0,
+  0
+ ],
+ "geometria_origem_nenhuma_q8": {
+  "position": "281db0f0f3bf2937aa1a60859c271844c52c8ac3",
+  "normal": "8fa6f88da0a98fcb15fb08777824a97aef33e227",
+  "color": "06e0a692e43e67911643bc4e7d0a7142065d11e5",
+  "index": "5c3d9471059ca3339152f6cb7dbc44ea826f62c6:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":1326,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_origem_nenhuma_q8_deslocamento": [
+  0,
+  0,
+  0
+ ],
+ "geometria_assarRuido_0.04": {
+  "position": "54bb6306bb52e8fffc9fb43b091648dc7ef5fa35",
+  "normal": "33d79299d3ad2bfd03d310bda55e5ba7959d6833",
+  "color": "4be8e27ae4e3de0799941eb8b40a637f43377ef2",
+  "index": "947eba28f1b18843628111aa0439ce9c4b405068:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":4392,\"materialIndex\":0},{\"start\":4392,\"count\":72,\"materialIndex\":1}]",
+  "tamanho": 0.025
+ },
+ "geometria_assarRuido_0.04_q0": {
+  "position": "7abe44b0a5bb7b4670414a577f5a6dcdc9ecf3c2",
+  "normal": "2eaa9878dc8aece359b8c9d3ddc41adcbe80455d",
+  "color": "6ad7f6b9c8f34fff99b1b4288aac4a84ac4a9144",
+  "index": "c0e2c786a192885c4e3adbc1945abd0ee752aaae:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":2796,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "geometria_tamanho_2px": {
+  "position": "13d95a3151ac46a80519c35347bb0a978490fae0",
+  "normal": "9fbe9fc938752ab05d87ad9afbed71704b74803a",
+  "color": "c6a0a6b2d27ef99db4573b96e4bc23c15c7ff5fe",
+  "index": "7a82125c44cfdb4fc204e30d9c3cba409b4fa31a:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":2478,\"materialIndex\":0},{\"start\":2478,\"count\":30,\"materialIndex\":1}]",
+  "tamanho": 0.05
+ },
+ "limites": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   10,
+   14,
+   10
+  ]
+ },
+ "pontoLocal": [
+  -0.05,
+  0.1,
+  0
+ ],
+ "cor_hex": [
+  [
+   0.3515325994898463,
+   0.16202937562896222,
+   0.04231141061442144
+  ],
+  [
+   0.04817182422013895,
+   0.20507873637973145,
+   0.033104766565152086
+  ],
+  [
+   0.2541520943200296,
+   0.2746773120495699,
+   0.3049873140591091
+  ],
+  [
+   0.1,
+   0.2,
+   0.3
+  ]
+ ],
+ "misturar": [
+  [
+   0.24535632814544872,
+   0.17709665189173146,
+   0.039089085197177166
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1
+  ]
+ ],
+ "escurecer": [
+  [
+   0.2531034716326893,
+   0.11666115045285279,
+   0.030464215642383434
+  ],
+  [
+   0.5,
+   0.25,
+   0.125
+  ]
+ ],
+ "hash": [
+  0,
+  0.5767206135205925,
+  0.06627347343601286,
+  0.046384189277887344,
+  0.9722287023905665
+ ],
+ "ruido": [
+  0,
+  0.5122805189888091,
+  0.5681981703635124,
+  0.3043072947184555
+ ],
+ "aleatorio": [
+  0.3170971313957125,
+  0.7506774193607271,
+  0.866621796740219,
+  0.5600800996180624,
+  0.9273056730162352,
+  0.7065818435512483,
+  0.2886341819539666,
+  0.6886896316427737,
+  0.00006295018829405308,
+  0.015747428173199296,
+  0.6164041024167091
+ ],
+ "objeto_arvore": {
+  "position": "1986fae7c0ee7ee76fdff976e20253b028e2d6fd",
+  "normal": "13f7e42f4a1e5bae21bdfe18c25da24ddd4df72d",
+  "color": "76f4a52bb93c33e402d4b19f09b93169132826c2",
+  "index": "9426d5ba4cf8f3cdda624ae60f1821294925df76:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":27192,\"materialIndex\":0}]",
+  "tamanho": 0.05
+ },
+ "objeto_arvore_userData": null,
+ "objeto_arvore_nome": "arvore",
+ "objeto_pedra": {
+  "position": "339f19afcf93235177818d2af27ce84f26314134",
+  "normal": "feae10af0d88e13d847c47c269638d532805d881",
+  "color": "3e27f9d26760fcdbc3e18c5f280eb9fb42a42b92",
+  "index": "bbe1da7fe7f485e6a737f6727d617a0feae95536:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":5010,\"materialIndex\":0}]",
+  "tamanho": 0.05
+ },
+ "objeto_pedra_userData": null,
+ "objeto_pedra_nome": "pedra",
+ "objeto_caixote": {
+  "position": "b810af213cb39e9d1d57be092203f82c22422476",
+  "normal": "448145614ebf42e83e6a632331c9ca48f1cfd848",
+  "color": "400289b45943d31c6a5e6b894bab3ad908bb9efd",
+  "index": "44085d3b3f8ca8c75406500ee9b1622bf28bb8a5:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":4200,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "objeto_caixote_userData": null,
+ "objeto_caixote_nome": "caixote",
+ "objeto_barril": {
+  "position": "507e8aeabc36c809b3380ec2cd69507682d8c915",
+  "normal": "86b9f4cf5853988f810eaec213653c72fb9ef1b1",
+  "color": "5f2a2d6307195a7add7fe8b98a9bfeee2c624e2d",
+  "index": "c23cb7fda2cd2670dbf09e01582dd18af91ba785:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":6210,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "objeto_barril_userData": null,
+ "objeto_barril_nome": "barril",
+ "objeto_tocha": {
+  "position": "e3a24a529191d20d1debb1e75d580c8ca28f873c",
+  "normal": "f3ffd8dba99a1a9150b2fb4081efae738fd6e566",
+  "color": "c0f1f61a44d939d38fca672ca9fbbe5dfe8801da",
+  "index": "e917bc01c12f511fa73afcfc3e8e0e2a540e6d20:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":378,\"materialIndex\":0},{\"start\":378,\"count\":774,\"materialIndex\":1}]",
+  "tamanho": 0.025
+ },
+ "objeto_tocha_userData": [
+  -0.025,
+  1.1,
+  0
+ ],
+ "objeto_tocha_nome": "tocha",
+ "objeto_cerca": {
+  "position": "8b0033558052006caa2086a56f21dba0d1a9f62b",
+  "normal": "d3b98748ec2b532506df362d1869791ba059f94e",
+  "color": "297fa431a3dbef7c1d1d4546caa436aaec8c8d18",
+  "index": "b00c205deb9e20de6d52b8eaa6972d8302d263c4:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":2844,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "objeto_cerca_userData": null,
+ "objeto_cerca_nome": "cerca",
+ "objeto_tufoGrama": {
+  "position": "6b3c9ef11457c984a2cbfa7eaf2686db1cf73dea",
+  "normal": "aa399c8dfd8264a06365ddbb2bada8d4f2140416",
+  "color": "efe2d00a28a538d2b4619de261a19637efb10605",
+  "index": "c1cfdde51bbb5848fc542629723bfea762bc19de:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":696,\"materialIndex\":0}]",
+  "tamanho": 0.025
+ },
+ "objeto_tufoGrama_userData": null,
+ "objeto_tufoGrama_nome": "tufoGrama",
+ "objeto_arvore_semente7": {
+  "position": "8efa13091fc46004e84ff22a4cc3bb6810bc3917",
+  "normal": "d39b2cc30f82276e7539eab744c2da4f3efa9498",
+  "color": "a7e4bc281c5f99aaa9f8d7ea1e7eb861c54704b4",
+  "index": "cc2c53984eaf296090406560cb8b402d716b5a49:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":26244,\"materialIndex\":0}]",
+  "tamanho": 0.05
+ },
+ "objeto_pedra_semente9": {
+  "position": "f6b70cf368a077091fab626b767440fdfcb9c8ab",
+  "normal": "55b9e03914e1d91012a612135d6b7dd7fd4e1270",
+  "color": "0176196745d26c4c8ed43dac020ac25d56d276b8",
+  "index": "d76cdd17911cdc698a16542c9f1e784ddb4dffb4:Uint16Array",
+  "grupos": "[{\"start\":0,\"count\":2070,\"materialIndex\":0}]",
+  "tamanho": 0.05
+ },
+ "niveis_arvore": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "1986fae7c0ee7ee76fdff976e20253b028e2d6fd",
+    "normal": "13f7e42f4a1e5bae21bdfe18c25da24ddd4df72d",
+    "color": "76f4a52bb93c33e402d4b19f09b93169132826c2",
+    "index": "9426d5ba4cf8f3cdda624ae60f1821294925df76:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":27192,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "874622dfeccf317172923c90d47544237f4687ea",
+    "normal": "3f4c8aa9a15032045b2178d405f3c14d0493280e",
+    "color": "4cb7d31f2374d80d4ac6ffaabb7b4704806bd45d",
+    "index": "c05008a7c9fc3205a235d42fb54024ac0e49bcee:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":8328,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "ec986e32de346e8c90733a289121c53820988ade",
+    "normal": "6e31d273646afc12dcccbf87fc2c22aa27370d77",
+    "color": "a3363f51b4fcafbcba3d256e0be4a89343970895",
+    "index": "dfc6012f81533ffb96ce4b83fc48b027a614bb44:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":2136,\"materialIndex\":0}]",
+    "tamanho": 0.2
+   }
+  }
+ ],
+ "niveis_pedra": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "339f19afcf93235177818d2af27ce84f26314134",
+    "normal": "feae10af0d88e13d847c47c269638d532805d881",
+    "color": "3e27f9d26760fcdbc3e18c5f280eb9fb42a42b92",
+    "index": "bbe1da7fe7f485e6a737f6727d617a0feae95536:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":5010,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "49c8f2c85ca65a3633c56c782e109c00bd9cb9c2",
+    "normal": "1343d6368762afb62bf001b20c896652105c2412",
+    "color": "c89c938ecb9f828167221d8296124a602b2e1733",
+    "index": "f260983b5219e5f353ca19857edc8b5f9092720a:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":1668,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "a33f13b907a2d5a7cae6787be4ecf0e58915aa20",
+    "normal": "00ab46ca22e2c80ae3ec6e14d56beb3961c219e3",
+    "color": "caed73ea996b4e9fc86b7854090659e5b9a1e62f",
+    "index": "8d3d1d554521fe74b1d307cc0dcda8ede1951f2b:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":396,\"materialIndex\":0}]",
+    "tamanho": 0.2
+   }
+  }
+ ],
+ "niveis_caixote": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "b810af213cb39e9d1d57be092203f82c22422476",
+    "normal": "448145614ebf42e83e6a632331c9ca48f1cfd848",
+    "color": "400289b45943d31c6a5e6b894bab3ad908bb9efd",
+    "index": "44085d3b3f8ca8c75406500ee9b1622bf28bb8a5:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":4200,\"materialIndex\":0}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "905b32daac3add5b9be729505b070f31125eb127",
+    "normal": "5b858710d32ba2fbd0cf9dc7e1ceff421d53605b",
+    "color": "017960a809e379cbb82c4b3151fee891663d6df2",
+    "index": "71d0fd4f8ecf672d36a42a0bebafa2d73d336dda:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":2460,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "faf6db7b69a473acaf0a987e51914878c69fdee7",
+    "normal": "d853e292e15d1ac1734fecdb5e1a086a7eb5b654",
+    "color": "6f3949725d47563da3441d7b4867d12ee376b1a3",
+    "index": "0d2db9e7da0bade159b00d50080a35c6df43522e:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":786,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  }
+ ],
+ "niveis_barril": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "507e8aeabc36c809b3380ec2cd69507682d8c915",
+    "normal": "86b9f4cf5853988f810eaec213653c72fb9ef1b1",
+    "color": "5f2a2d6307195a7add7fe8b98a9bfeee2c624e2d",
+    "index": "c23cb7fda2cd2670dbf09e01582dd18af91ba785:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":6210,\"materialIndex\":0}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "8e094ce27ba3dfa256023c3be960191b01eda6ae",
+    "normal": "3734640019c47c82ad45f579843f40e259f7bd75",
+    "color": "b345bebaeae50d81712b93bafa539d4d430a4b63",
+    "index": "63a8df4f9e7f21c3bc145484a16fd953378699d4:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":2298,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "233070de9152ad0225b251c21155eaaee26def0c",
+    "normal": "0419cb708521f7b3c026b60a4ab2cf3a89d5f05d",
+    "color": "548c97c4189dfd6ad48437d736f9e211b4c22c85",
+    "index": "ec484467a68b19a21433107c559a96cbcaf19896:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":738,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  }
+ ],
+ "niveis_tocha": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "e3a24a529191d20d1debb1e75d580c8ca28f873c",
+    "normal": "f3ffd8dba99a1a9150b2fb4081efae738fd6e566",
+    "color": "c0f1f61a44d939d38fca672ca9fbbe5dfe8801da",
+    "index": "e917bc01c12f511fa73afcfc3e8e0e2a540e6d20:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":378,\"materialIndex\":0},{\"start\":378,\"count\":774,\"materialIndex\":1}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "08d1c684381d4661dbbee4e5aab02b2ad91c6752",
+    "normal": "f60bd0e3a9d1af5b41ec5df3abf3739b41dcd69c",
+    "color": "b3380c40366192a8e68e821210d221af698c8858",
+    "index": "b14e8b4c94c88e9851b05a3c2edc3d8f15ae627e:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":174,\"materialIndex\":0},{\"start\":174,\"count\":234,\"materialIndex\":1}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "9b112857aab78ce10d423ff94f82ec8923728f47",
+    "normal": "853e5ccc5a062da7ac8a8b97cd48b805eff894c3",
+    "color": "e36c4f5c8f8450fbd36f23faa0a17f2a5a626e56",
+    "index": "78267115b1730da7ac185119aaa7a0da1faa21ae:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":30,\"materialIndex\":0},{\"start\":30,\"count\":54,\"materialIndex\":1}]",
+    "tamanho": 0.1
+   }
+  }
+ ],
+ "niveis_cerca": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "8b0033558052006caa2086a56f21dba0d1a9f62b",
+    "normal": "d3b98748ec2b532506df362d1869791ba059f94e",
+    "color": "297fa431a3dbef7c1d1d4546caa436aaec8c8d18",
+    "index": "b00c205deb9e20de6d52b8eaa6972d8302d263c4:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":2844,\"materialIndex\":0}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "85796bb7b271592aaf303d1a3dd0ed5f7a0f5522",
+    "normal": "d081147bcb5a140f70043cf252f21ddbdc8ce8f7",
+    "color": "2af12e7f1ae52d5d24bdfe74387490d05f95a4a9",
+    "index": "477f2a468b4efbb32d21edd892acf06afc4a6918:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":3186,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "613463fed7c8f6ef92ce4e4d59de9604057f4aa9",
+    "normal": "369c8655b809d59dd3f62e7bd9f681191bed2baf",
+    "color": "49907179dbb21419c233166e0dc5fa61d0bc1676",
+    "index": "6f3eaea94a4a93b661bcd6e0f6416631e7b7cfc0:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":1080,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  }
+ ],
+ "niveis_tufoGrama": "erro:RangeError",
+ "niveis_tufoGrama_1_2": "erro:RangeError",
+ "niveis_arvore_lista_custom": [
+  {
+   "ate": 18,
+   "sombra": true,
+   "geometria": {
+    "position": "c1dc4938b17434b1e9b93568667ad1ff1d3f81e2",
+    "normal": "93b18ac9e51a6bdf1f07c7e56cdc2d68dc622ffd",
+    "color": "2e9d961f655159f687de63b4207ea329255b918e",
+    "index": "f1f7cb1044735df4112daa3769a965fcfc62ac8f:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":26748,\"materialIndex\":0}]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 40,
+   "sombra": true,
+   "geometria": {
+    "position": "79a3392041744744a2ea7b14409f7c7641336e73",
+    "normal": "c788a00b148600a82ed0703dd694d5a3a23c3861",
+    "color": "b48ef04463b739585000df1777d09b093ef48606",
+    "index": "1a758e49bae1765d2894f23ec1a59034280ac898:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":8238,\"materialIndex\":0}]",
+    "tamanho": 0.1
+   }
+  },
+  {
+   "ate": 70,
+   "sombra": true,
+   "geometria": "nulo"
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "e447355ad5e48cf30a4ff9cc24701803ac578190",
+    "normal": "c234f89d78611825217b0d9d361499a09f47631b",
+    "color": "c54721f04d91347ff02a7043013daba0372e2508",
+    "index": "c21f094205fd7438d26cb05a8b48184076211053:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":2010,\"materialIndex\":0}]",
+    "tamanho": 0.2
+   }
+  }
+ ]
+}
