@@ -17,45 +17,14 @@
 //  - InstanciasLOD desenha milhares de cópias com poucas chamadas de desenho.
 //  - geometria({assarRuido: 0.04}) grava a variação nas cores (sem juntar faces) — use para exportar GLB.
 
+
 import * as THREE from 'three';
+import { cor, hash } from './cores.js';
+
+export * from './cores.js';
 
 export const PIXEL = 0.025;
 
-// ---------- cores ----------
-const _c = new THREE.Color();
-export function cor(h) {
-  if (Array.isArray(h)) return h;
-  if (typeof h === 'string') _c.set(h[0] === '#' ? h : '#' + h);
-  else _c.set(h);
-  return [_c.r, _c.g, _c.b];
-}
-export const misturar = (a, b, t) => {
-  a = cor(a); b = cor(b); t = Math.min(1, Math.max(0, t));
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-};
-export const escurecer = (c, f) => { c = cor(c); return [c[0] * f, c[1] * f, c[2] * f]; };
-
-// ---------- aleatoriedade determinística ----------
-export function hash(x, y = 0, z = 0, s = 0) {
-  let h = (x * 374761393 + y * 668265263 + z * 2147483647 + s * 1274126177) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
-export function aleatorio(semente = 1) {
-  let s = (semente * 2654435761) >>> 0 || 1;
-  return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; };
-}
-export function ruido(x, y, z, escala = 4, s = 0) {
-  x /= escala; y /= escala; z /= escala;
-  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-  const fx = x - xi, fy = y - yi, fz = z - zi;
-  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz);
-  const l = (a, b, t) => a + (b - a) * t;
-  const h = (i, j, k) => hash(xi + i, yi + j, zi + k, s);
-  return l(l(l(h(0, 0, 0), h(1, 0, 0), u), l(h(0, 1, 0), h(1, 1, 0), u), v),
-           l(l(h(0, 0, 1), h(1, 0, 1), u), l(h(0, 1, 1), h(1, 1, 1), u), v), w);
-}
 
 // ---------- modelo ----------
 const K = (x, y, z) => ((x + 1024) * 2048 + (y + 1024)) * 2048 + (z + 1024);
@@ -259,47 +228,4 @@ export function malha(voxels, opcoes = {}) {
   const m = new THREE.Mesh(geo, materiais(geo.userData.tamanho, opcoes.ruidoCor));
   m.castShadow = true; m.receiveShadow = true;
   return m;
-}
-
-// ---------- instâncias com nível de detalhe ----------
-// niveis: [{ geometria, ate: distância máx. (m), sombra: bool }, ...] do mais detalhado ao menos.
-// Uma geometria null num nível = não desenha (ex.: grama some ao longe).
-// Uso:
-//   const arv = new InstanciasLOD(cena, niveis);
-//   arv.adicionar(x, y, z, rotY, escala);  … (quantas quiser)
-//   arv.finalizar();
-//   // no loop (a cada ~0,2 s basta):  arv.atualizar(camera.position);
-export class InstanciasLOD {
-  constructor(cena, niveis) { this.cena = cena; this.niveis = niveis; this.itens = []; this.malhas = []; }
-  adicionar(x, y, z, rotY = 0, escala = 1) {
-    const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z),
-      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rotY, 0)), new THREE.Vector3(escala, escala, escala));
-    this.itens.push({ m, p: new THREE.Vector3(x, y, z) });
-    return this;
-  }
-  finalizar() {
-    const n = this.itens.length;
-    this.malhas = this.niveis.map(nv => {
-      if (!nv.geometria) return null;
-      const im = new THREE.InstancedMesh(nv.geometria, materiais(nv.geometria.userData.tamanho), n);
-      im.castShadow = nv.sombra !== false; im.receiveShadow = true; im.count = 0;
-      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      im.frustumCulled = false;   // as instâncias se espalham; o LOD já limita o custo
-      this.cena.add(im);
-      return im;
-    });
-    return this;
-  }
-  atualizar(posCamera) {
-    const cont = this.malhas.map(() => 0);
-    for (const it of this.itens) {
-      const d = it.p.distanceTo(posCamera);
-      let i = this.niveis.findIndex(nv => d <= nv.ate);
-      if (i < 0) continue;
-      const im = this.malhas[i];
-      if (!im) continue;
-      im.setMatrixAt(cont[i]++, it.m);
-    }
-    this.malhas.forEach((im, i) => { if (im) { im.count = cont[i]; im.instanceMatrix.needsUpdate = true; } });
-  }
 }

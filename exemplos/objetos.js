@@ -7,7 +7,7 @@
 //
 // Tamanhos: PIXEL (2,5 cm) para objetos de mão/mobília; 2*PIXEL (5 cm) para árvores e pedras.
 
-import { Voxels, malha, PIXEL, misturar, escurecer, hash, ruido, aleatorio } from '../src/voxel.js';
+import { Voxels, malha, PIXEL, misturar, escurecer, hash, ruido, aleatorio } from '../src/index.js';
 
 const PAL = {
   casca: 'A0703A', cascaE: '6B4423', cascaC: 'B98549',

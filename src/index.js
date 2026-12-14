@@ -1,0 +1,4 @@
+// index.js — ponto de entrada do motor voxel.
+
+export * from './voxel.js';
+export * from './lod.js';

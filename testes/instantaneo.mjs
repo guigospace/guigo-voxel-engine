@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   Voxels, PIXEL, misturar, escurecer, hash, ruido, aleatorio, cor,
-} from '../src/voxel.js';
+} from '../src/index.js';
 import { criar, niveis } from '../exemplos/objetos.js';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
