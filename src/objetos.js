@@ -1,3 +1,4 @@
+// @ts-check
 // objetos.js — define objetos de cenário a partir de uma fábrica de voxels.
 //
 //   const arvore = definirObjeto(({ semente = 1 } = {}) => ({ voxels, tamanho: 2 * PIXEL }));

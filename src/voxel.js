@@ -1,3 +1,4 @@
+// @ts-check
 // voxel.js — gerador de modelos voxel no estilo da Aventureira (Three.js)
 //
 // Uso básico:
@@ -23,11 +24,17 @@ import { cor, hash } from './cores.js';
 
 export * from './cores.js';
 
+/** Tamanho de 1 voxel padrão em metros (2,5 cm). */
 export const PIXEL = 0.025;
 
 
 // ---------- geometria 2D ----------
 // Ponto (px, py) dentro de um polígono 2D [[x, y], ...] (regra par-ímpar).
+/**
+ * @param {number} px @param {number} py
+ * @param {number[][]} pts vértices [[x, y], ...]
+ * @returns {boolean}
+ */
 export function dentroPoligono(px, py, pts) {
   let r = false;
   for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
@@ -40,23 +47,49 @@ export function dentroPoligono(px, py, pts) {
 // ---------- modelo ----------
 const K = (x, y, z) => ((x + 1024) * 2048 + (y + 1024)) * 2048 + (z + 1024);
 
-export class Voxels {
-  constructor() { this.v = new Map(); this.deslocamento = [0, 0, 0]; }
+/**
+ * @typedef {{ x: number, y: number, z: number, c: number[], g: boolean }} Voxel
+ * Cor de cada voxel: [r, g, b] linear; `g` = brilho (material sem iluminação, ex.: chamas).
+ */
+/** Cor por voxel: valor fixo ou função (x, y, z) → cor (null/undefined = não coloca o voxel).
+ * @typedef {import('./cores.js').CorEntrada | ((x: number, y: number, z: number) => import('./cores.js').CorEntrada | null | undefined)} CorOuFuncao */
 
+/** Grade esparsa de voxels inteiros (X direita, Y cima, Z frente). Os métodos de desenho são encadeáveis. */
+export class Voxels {
+  constructor() {
+    /** @type {Map<number, Voxel>} */
+    this.v = new Map();
+    /** Deslocamento (em voxels) da origem usado na última geometria(); ver pontoLocal. @type {number[]} */
+    this.deslocamento = [0, 0, 0];
+  }
+
+
+  /** Coloca um voxel (substitui o existente).
+   * @param {number} x @param {number} y @param {number} z @param {CorOuFuncao} c @param {boolean} [brilho]
+   * @returns {this} */
   set(x, y, z, c, brilho = false) {
     if (typeof c === 'function') c = c(x, y, z);
     if (c == null) return this;
     this.v.set(K(x, y, z), { x, y, z, c: cor(c), g: brilho });
     return this;
   }
+  /** Há voxel nessa posição? @param {number} x @param {number} y @param {number} z @returns {boolean} */
   tem(x, y, z) { return this.v.has(K(x, y, z)); }
+  /** O voxel nessa posição, se houver. @param {number} x @param {number} y @param {number} z @returns {Voxel | undefined} */
   obter(x, y, z) { return this.v.get(K(x, y, z)); }
+  /** Remove o voxel. @param {number} x @param {number} y @param {number} z @returns {this} */
   apagar(x, y, z) { this.v.delete(K(x, y, z)); return this; }
 
+  /** Preenche uma caixa: (x0,y0,z0) inclusivo até (x1,y1,z1) exclusivo.
+   * @param {number} x0 @param {number} y0 @param {number} z0 @param {number} x1 @param {number} y1 @param {number} z1 @param {CorOuFuncao} c @param {boolean} [brilho]
+   * @returns {this} */
   caixa(x0, y0, z0, x1, y1, z1, c, brilho = false) {
     for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) for (let z = z0; z < z1; z++) this.set(x, y, z, c, brilho);
     return this;
   }
+  /** Preenche um elipsoide de centro (cx,cy,cz) e raios (rx,ry,rz); `deformar(x,y,z)` soma ao raio normalizado.
+   * @param {number} cx @param {number} cy @param {number} cz @param {number} rx @param {number} ry @param {number} rz @param {CorOuFuncao} c @param {boolean} [brilho] @param {((x: number, y: number, z: number) => number) | null} [deformar]
+   * @returns {this} */
   elipsoide(cx, cy, cz, rx, ry, rz, c, brilho = false, deformar = null) {
     for (let x = Math.floor(cx - rx - 2); x <= cx + rx + 2; x++)
       for (let y = Math.floor(cy - ry - 2); y <= cy + ry + 2; y++)
@@ -68,6 +101,9 @@ export class Voxels {
         }
     return this;
   }
+  /** Cilindro vertical de y0 (incl.) a y1 (excl.); `raio` pode ser função de y.
+   * @param {number} cx @param {number} cz @param {number} y0 @param {number} y1 @param {number | ((y: number) => number)} raio @param {CorOuFuncao} c @param {boolean} [brilho]
+   * @returns {this} */
   cilindro(cx, cz, y0, y1, raio, c, brilho = false) {
     for (let y = y0; y < y1; y++) {
       const r = typeof raio === 'function' ? raio(y) : raio;
@@ -77,6 +113,9 @@ export class Voxels {
     }
     return this;
   }
+  /** Tubo de A a B com raio de r0 a r1.
+   * @param {number} ax @param {number} ay @param {number} az @param {number} bx @param {number} by @param {number} bz @param {number} r0 @param {number} r1 @param {CorOuFuncao} c
+   * @returns {this} */
   linha(ax, ay, az, bx, by, bz, r0, r1, c) {
     const n = Math.ceil(Math.hypot(bx - ax, by - ay, bz - az) * 2) + 1;
     for (let i = 0; i <= n; i++) {
@@ -89,20 +128,27 @@ export class Voxels {
     }
     return this;
   }
-  // Repinta os voxels existentes: fn(x, y, z, corAtual) → cor nova (null/undefined mantém a atual).
+  /** Repinta os voxels existentes: fn(x, y, z, corAtual) → cor nova (null/undefined mantém a atual).
+   * @param {(x: number, y: number, z: number, c: number[]) => import('./cores.js').CorEntrada | null | undefined} fn
+   * @returns {this} */
   pintar(fn) {
     for (const e of this.v.values()) { const c = fn(e.x, e.y, e.z, e.c); if (c != null) e.c = cor(c); }
     return this;
   }
-  // Tubo por uma sequência de pontos [[x,y,z], ...], com raio de r0 a r1.
-  // c pode ser função (x, y, z, t) com t = posição (0..1) do segmento ao longo da curva.
+  /** Tubo por uma sequência de pontos [[x,y,z], ...], com raio de r0 a r1.
+   * `c` pode ser função (x, y, z, t) com t = posição (0..1) do segmento ao longo da curva.
+   * @param {number[][]} pts @param {number} r0 @param {number} r1 @param {import('./cores.js').CorEntrada | ((x: number, y: number, z: number, t: number) => import('./cores.js').CorEntrada | null | undefined)} c
+   * @returns {this} */
   curva(pts, r0, r1, c) {
     for (let i = 0; i < pts.length - 1; i++) {
       const t0 = i / (pts.length - 1), t1 = (i + 1) / (pts.length - 1);
-      this.linha(...pts[i], ...pts[i + 1], r0 + (r1 - r0) * t0, r0 + (r1 - r0) * t1, typeof c === 'function' ? (x, y, z) => c(x, y, z, t0) : c);
+      const [ax, ay, az] = pts[i], [bx, by, bz] = pts[i + 1];
+      this.linha(ax, ay, az, bx, by, bz, r0 + (r1 - r0) * t0, r0 + (r1 - r0) * t1, typeof c === 'function' ? (x, y, z) => c(x, y, z, t0) : c);
     }
     return this;
   }
+  /** Caixa envolvente: min inclusivo, max exclusivo (em voxels).
+   * @returns {{ min: number[], max: number[] }} */
   limites() {
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
     for (const { x, y, z } of this.v.values()) {
@@ -111,13 +157,18 @@ export class Voxels {
     }
     return { min: mn, max: mx };
   }
+  /** Converte um ponto em voxels para coordenadas locais da malha (vale após geometria()/malha()).
+   * @param {number} x @param {number} y @param {number} z @param {number} [tamanho]
+   * @returns {THREE.Vector3} */
   pontoLocal(x, y, z, tamanho = PIXEL) {
     const d = this.deslocamento;
     return new THREE.Vector3((x - d[0]) * tamanho, (y - d[1]) * tamanho, (z - d[2]) * tamanho);
   }
 
-  // Versão de baixo detalhe: cada bloco f×f×f vira um voxel (cor média), se estiver ao menos `cheio` ocupado.
-  // A malha resultante deve ser gerada com tamanho*f.
+  /** Versão de baixo detalhe: cada bloco f×f×f vira um voxel (cor média), se estiver ao menos `cheio` ocupado.
+   * A malha resultante deve ser gerada com tamanho*f.
+   * @param {number} [f] fator de redução @param {number} [cheio] fração mínima de ocupação
+   * @returns {Voxels} */
   reduzir(f = 2, cheio = 0.3) {
     const acc = new Map();
     for (const { x, y, z, c, g } of this.v.values()) {
@@ -134,6 +185,8 @@ export class Voxels {
   // Gera uma BufferGeometry indexada só com as faces visíveis, juntando faces vizinhas de mesma cor.
   // origem: 'base' (centro em X/Z, chão em y=0), 'centro' ou 'nenhuma'.
   // quantizar: níveis por canal de cor (0 = desliga). Menos níveis = mais junção de faces.
+  /** @param {{ tamanho?: number, origem?: 'base' | 'centro' | 'nenhuma', quantizar?: number, assarRuido?: number }} [opcoes]
+   * @returns {THREE.BufferGeometry} (userData.tamanho = tamanho do voxel) */
   geometria({ tamanho = PIXEL, origem = 'base', quantizar = 40, assarRuido = 0 } = {}) {
     const { min, max } = this.limites();
     let d = [0, 0, 0];
@@ -238,6 +291,11 @@ function comRuidoVoxel(mat, tamanho, intensidade) {
   mat.customProgramCacheKey = () => 'voxel-ruido';
   return mat;
 }
+/**
+ * Par de materiais [com iluminação, sem iluminação (brilho)] para um tamanho de voxel; um par por combinação.
+ * @param {number} [tamanho] @param {number} [ruidoCor] intensidade da variação de brilho por voxel
+ * @returns {THREE.Material[]}
+ */
 export function materiais(tamanho = PIXEL, ruidoCor = 0.04) {
   const k = tamanho + '|' + ruidoCor;
   if (!_mats.has(k)) _mats.set(k, [
@@ -246,8 +304,15 @@ export function materiais(tamanho = PIXEL, ruidoCor = 0.04) {
   ]);
   return _mats.get(k);
 }
+/** Materiais do tamanho padrão (PIXEL). */
 export const MATERIAIS = materiais(PIXEL);
 
+/**
+ * Gera a THREE.Mesh pronta para a cena (geometria + materiais compartilhados, com sombras).
+ * @param {Voxels} voxels
+ * @param {{ tamanho?: number, origem?: 'base' | 'centro' | 'nenhuma', quantizar?: number, assarRuido?: number, ruidoCor?: number }} [opcoes]
+ * @returns {THREE.Mesh}
+ */
 export function malha(voxels, opcoes = {}) {
   const geo = voxels.geometria(opcoes);
   const m = new THREE.Mesh(geo, materiais(geo.userData.tamanho, opcoes.ruidoCor));

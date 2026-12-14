@@ -1,3 +1,4 @@
+// @ts-check
 // lod.js — instâncias com nível de detalhe.
 
 import * as THREE from 'three';
@@ -11,14 +12,26 @@ import { materiais } from './voxel.js';
 //   arv.adicionar(x, y, z, rotY, escala);  … (quantas quiser)
 //   arv.finalizar();
 //   // no loop (a cada ~0,2 s basta):  arv.atualizar(camera.position);
+/**
+ * @typedef {{ geometria: THREE.BufferGeometry | null, ate: number, sombra?: boolean }} NivelLOD
+ * Um nível de detalhe: geometria (null = não desenha), distância máxima em metros e se projeta sombra.
+ */
 export class InstanciasLOD {
+  /**
+   * @param {THREE.Object3D} cena onde as malhas instanciadas serão adicionadas
+   * @param {NivelLOD[]} niveis do mais detalhado ao menos detalhado
+   */
   constructor(cena, niveis) { this.cena = cena; this.niveis = niveis; this.itens = []; this.malhas = []; }
+  /** Registra uma instância. Encadeável.
+   * @param {number} x @param {number} y @param {number} z
+   * @param {number} [rotY] rotação em Y (rad) @param {number} [escala] */
   adicionar(x, y, z, rotY = 0, escala = 1) {
     const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rotY, 0)), new THREE.Vector3(escala, escala, escala));
     this.itens.push({ m, p: new THREE.Vector3(x, y, z) });
     return this;
   }
+  /** Cria as InstancedMesh (uma por nível) e as adiciona à cena. Chame depois de adicionar tudo. */
   finalizar() {
     const n = this.itens.length;
     this.malhas = this.niveis.map(nv => {
@@ -32,6 +45,8 @@ export class InstanciasLOD {
     });
     return this;
   }
+  /** Reescolhe o nível de cada instância pela distância à câmera (a cada ~0,2 s basta).
+   * @param {THREE.Vector3} posCamera */
   atualizar(posCamera) {
     const cont = this.malhas.map(() => 0);
     for (const it of this.itens) {

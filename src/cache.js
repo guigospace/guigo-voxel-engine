@@ -1,3 +1,4 @@
+// @ts-check
 // cache.js — cache de geometrias com contagem de referências.
 // Nada é criado ao importar: cada chamada de cacheGeometria() devolve um cache independente.
 
