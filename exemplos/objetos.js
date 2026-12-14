@@ -7,7 +7,8 @@
 //
 // Tamanhos: PIXEL (2,5 cm) para objetos de mão/mobília; 2*PIXEL (5 cm) para árvores e pedras.
 
-import { Voxels, malha, PIXEL, misturar, escurecer, hash, ruido, aleatorio } from '../src/index.js';
+import { Voxels, PIXEL, misturar, escurecer, hash, ruido, aleatorio } from '../src/index.js';
+import { definirObjeto } from '../src/objetos.js';
 
 const PAL = {
   casca: 'A0703A', cascaE: '6B4423', cascaC: 'B98549',
@@ -159,23 +160,18 @@ export function tufoGrama({ semente = 1 } = {}) {
 }
 
 const FABRICAS = { arvore, pedra, caixote, barril, tocha, cerca, tufoGrama };
+const DEFINICOES = Object.fromEntries(Object.entries(FABRICAS).map(([n, f]) => [n, definirObjeto(f)]));
 
 // Cria a malha de um objeto. Extras (como o ponto de luz da tocha) vão em mesh.userData.
 export function criar(nome, opcoes = {}) {
-  const r = FABRICAS[nome](opcoes);
-  const m = malha(r.voxels, { tamanho: r.tamanho });
+  const m = DEFINICOES[nome].criar(opcoes);
   m.name = nome;
-  if (r.luz) m.userData.luz = r.voxels.pontoLocal(...r.luz, r.tamanho);
   return m;
 }
 
 // Níveis de detalhe para InstanciasLOD.
 // lista: [fator de redução, distância máx. (m), projeta sombra?]. Fator 0 = não desenha nessa faixa.
 //   ex.: niveis('arvore', {semente: 2}, [[1, 18, true], [2, 40, true], [4, 90, false]])
-export function niveis(nome, opcoes = {}, lista = [[1, 20, true], [2, 45, true], [4, 90, false]]) {
-  const r = FABRICAS[nome](opcoes);
-  return lista.map(([f, ate, sombra = true]) => ({
-    ate, sombra,
-    geometria: f ? (f === 1 ? r.voxels : r.voxels.reduzir(f)).geometria({ tamanho: r.tamanho * f }) : null,
-  }));
+export function niveis(nome, opcoes = {}, lista) {
+  return DEFINICOES[nome].niveis(opcoes, lista);
 }

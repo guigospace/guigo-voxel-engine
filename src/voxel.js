@@ -26,6 +26,17 @@ export * from './cores.js';
 export const PIXEL = 0.025;
 
 
+// ---------- geometria 2D ----------
+// Ponto (px, py) dentro de um polígono 2D [[x, y], ...] (regra par-ímpar).
+export function dentroPoligono(px, py, pts) {
+  let r = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) r = !r;
+  }
+  return r;
+}
+
 // ---------- modelo ----------
 const K = (x, y, z) => ((x + 1024) * 2048 + (y + 1024)) * 2048 + (z + 1024);
 
@@ -75,6 +86,20 @@ export class Voxels {
         for (let y = Math.floor(py - r); y <= py + r; y++)
           for (let z = Math.floor(pz - r); z <= pz + r; z++)
             if (Math.hypot(x + 0.5 - px, y + 0.5 - py, z + 0.5 - pz) <= r + 0.35) this.set(x, y, z, c);
+    }
+    return this;
+  }
+  // Repinta os voxels existentes: fn(x, y, z, corAtual) → cor nova (null/undefined mantém a atual).
+  pintar(fn) {
+    for (const e of this.v.values()) { const c = fn(e.x, e.y, e.z, e.c); if (c != null) e.c = cor(c); }
+    return this;
+  }
+  // Tubo por uma sequência de pontos [[x,y,z], ...], com raio de r0 a r1.
+  // c pode ser função (x, y, z, t) com t = posição (0..1) do segmento ao longo da curva.
+  curva(pts, r0, r1, c) {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const t0 = i / (pts.length - 1), t1 = (i + 1) / (pts.length - 1);
+      this.linha(...pts[i], ...pts[i + 1], r0 + (r1 - r0) * t0, r0 + (r1 - r0) * t1, typeof c === 'function' ? (x, y, z) => c(x, y, z, t0) : c);
     }
     return this;
   }
