@@ -634,8 +634,70 @@
    }
   }
  ],
- "niveis_tufoGrama": "erro:RangeError",
- "niveis_tufoGrama_1_2": "erro:RangeError",
+ "niveis_tufoGrama": [
+  {
+   "ate": 20,
+   "sombra": true,
+   "geometria": {
+    "position": "6b3c9ef11457c984a2cbfa7eaf2686db1cf73dea",
+    "normal": "aa399c8dfd8264a06365ddbb2bada8d4f2140416",
+    "color": "efe2d00a28a538d2b4619de261a19637efb10605",
+    "index": "c1cfdde51bbb5848fc542629723bfea762bc19de:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":696,\"materialIndex\":0}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 45,
+   "sombra": true,
+   "geometria": {
+    "position": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "normal": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "color": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "index": "da39a3ee5e6b4b0d3255bfef95601890afd80709:Uint16Array",
+    "grupos": "[]",
+    "tamanho": 0.05
+   }
+  },
+  {
+   "ate": 90,
+   "sombra": false,
+   "geometria": {
+    "position": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "normal": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "color": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "index": "da39a3ee5e6b4b0d3255bfef95601890afd80709:Uint16Array",
+    "grupos": "[]",
+    "tamanho": 0.1
+   }
+  }
+ ],
+ "niveis_tufoGrama_1_2": [
+  {
+   "ate": 10,
+   "sombra": true,
+   "geometria": {
+    "position": "6b3c9ef11457c984a2cbfa7eaf2686db1cf73dea",
+    "normal": "aa399c8dfd8264a06365ddbb2bada8d4f2140416",
+    "color": "efe2d00a28a538d2b4619de261a19637efb10605",
+    "index": "c1cfdde51bbb5848fc542629723bfea762bc19de:Uint16Array",
+    "grupos": "[{\"start\":0,\"count\":696,\"materialIndex\":0}]",
+    "tamanho": 0.025
+   }
+  },
+  {
+   "ate": 30,
+   "sombra": false,
+   "geometria": {
+    "position": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "normal": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "color": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "index": "da39a3ee5e6b4b0d3255bfef95601890afd80709:Uint16Array",
+    "grupos": "[]",
+    "tamanho": 0.05
+   }
+  }
+ ],
  "niveis_arvore_lista_custom": [
   {
    "ate": 18,

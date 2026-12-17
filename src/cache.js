@@ -1,41 +1,58 @@
 // @ts-check
 // cache.js — cache de geometrias com contagem de referências.
-// Nada é criado ao importar: cada chamada de cacheGeometria() devolve um cache independente.
+// Nada é criado ao importar: cada chamada de geometryCache() devolve um cache independente.
+
+/**
+ * @typedef {object} GeometryCache
+ * @property {(key: string, factory: () => import('three').BufferGeometry) => import('three').BufferGeometry} get
+ *   devolve a geometria (criando com factory() se preciso) e incrementa a contagem
+ * @property {(key: string) => boolean} release decrementa; ao chegar a zero chama geometry.dispose() e remove do cache
+ * @property {() => { entries: number, references: number, hits: number, misses: number, disposed: number }} stats
+ * @property {(chave: string, fabrica: () => import('three').BufferGeometry) => import('three').BufferGeometry} obter OBSOLETO: use get
+ * @property {(chave: string) => boolean} liberar OBSOLETO: use release
+ * @property {() => { entradas: number, referencias: number, acertos: number, falhas: number, descartadas: number }} estatisticas OBSOLETO: use stats (as chaves também mudaram)
+ */
 
 /**
  * Cria um cache de geometrias com contagem de referências.
- * - obter(chave, fabrica): devolve a geometria (criando com fabrica() se preciso) e incrementa a contagem;
- * - liberar(chave): decrementa; ao chegar a zero chama geometria.dispose() e remove do cache;
- * - estatisticas(): { entradas, referencias, acertos, falhas, descartadas }.
- * @returns {{ obter: (chave: string, fabrica: () => import('three').BufferGeometry) => import('three').BufferGeometry,
- *   liberar: (chave: string) => boolean, estatisticas: () => { entradas: number, referencias: number, acertos: number, falhas: number, descartadas: number } }}
+ * @returns {GeometryCache}
  */
-export function cacheGeometria() {
-  /** @type {Map<string, { geometria: import('three').BufferGeometry, refs: number }>} */
-  const mapa = new Map();
-  let acertos = 0, falhas = 0, descartadas = 0;
+export function geometryCache() {
+  /** @type {Map<string, { geometry: import('three').BufferGeometry, refs: number }>} */
+  const map = new Map();
+  let hits = 0, misses = 0, disposed = 0;
+  const get = (key, factory) => {
+    let e = map.get(key);
+    if (e) hits++;
+    else {
+      misses++;
+      e = { geometry: factory(), refs: 0 };
+      map.set(key, e);
+    }
+    e.refs++;
+    return e.geometry;
+  };
+  const release = (key) => {
+    const e = map.get(key);
+    if (!e) return false;
+    if (--e.refs <= 0) { e.geometry.dispose(); map.delete(key); disposed++; }
+    return true;
+  };
+  const stats = () => {
+    let references = 0;
+    for (const e of map.values()) references += e.refs;
+    return { entries: map.size, references, hits, misses, disposed };
+  };
   return {
-    obter(chave, fabrica) {
-      let e = mapa.get(chave);
-      if (e) acertos++;
-      else {
-        falhas++;
-        e = { geometria: fabrica(), refs: 0 };
-        mapa.set(chave, e);
-      }
-      e.refs++;
-      return e.geometria;
-    },
-    liberar(chave) {
-      const e = mapa.get(chave);
-      if (!e) return false;
-      if (--e.refs <= 0) { e.geometria.dispose(); mapa.delete(chave); descartadas++; }
-      return true;
-    },
+    get, release, stats,
+    obter: get,
+    liberar: release,
     estatisticas() {
-      let referencias = 0;
-      for (const e of mapa.values()) referencias += e.refs;
-      return { entradas: mapa.size, referencias, acertos, falhas, descartadas };
+      const s = stats();
+      return { entradas: s.entries, referencias: s.references, acertos: s.hits, falhas: s.misses, descartadas: s.disposed };
     },
   };
 }
+
+/** @deprecated Use geometryCache. @returns {GeometryCache} */
+export const cacheGeometria = () => geometryCache();
