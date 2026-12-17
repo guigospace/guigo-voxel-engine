@@ -1,6 +1,6 @@
 {
   "name": "guigo-voxel-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Motor voxel (Three.js) com greedy meshing, LOD e objetos de cenário.",
   "type": "module",
   "main": "src/index.js",
@@ -10,17 +10,25 @@
       "types": "./tipos/index.d.ts",
       "default": "./src/index.js"
     },
-    "./cores": {
-      "types": "./tipos/cores.d.ts",
-      "default": "./src/cores.js"
+    "./colors": {
+      "types": "./tipos/colors.d.ts",
+      "default": "./src/colors.js"
     },
     "./lod": {
       "types": "./tipos/lod.d.ts",
       "default": "./src/lod.js"
     },
+    "./objects": {
+      "types": "./tipos/objects.d.ts",
+      "default": "./src/objects.js"
+    },
+    "./cores": {
+      "types": "./tipos/colors.d.ts",
+      "default": "./src/colors.js"
+    },
     "./objetos": {
-      "types": "./tipos/objetos.d.ts",
-      "default": "./src/objetos.js"
+      "types": "./tipos/objects.d.ts",
+      "default": "./src/objects.js"
     }
   },
   "files": [
@@ -28,7 +36,7 @@
     "tipos"
   ],
   "scripts": {
-    "testar": "node testes/instantaneo.mjs --conferir && node testes/novos.mjs",
+    "testar": "node testes/instantaneo.mjs --conferir && node testes/compativel.mjs && node testes/novos.mjs",
     "gravar": "node testes/instantaneo.mjs --gravar",
     "tipos": "tsc -p tsconfig.json"
   },
