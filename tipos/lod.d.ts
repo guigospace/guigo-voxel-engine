@@ -6,7 +6,7 @@ export class LODInstances {
     constructor(scene: THREE.Object3D, levels: LODLevel[]);
     scene: THREE.Object3D<THREE.Object3DEventMap>;
     levels: {
-        geometry: THREE.BufferGeometry<THREE.NormalBufferAttributes>;
+        geometry: THREE.BufferGeometry<THREE.NormalBufferAttributes, THREE.BufferGeometryEventMap>;
         maxDistance: number;
         shadow: boolean;
     }[];
@@ -30,7 +30,7 @@ export class LODInstances {
     update(cameraPos: THREE.Vector3): void;
     /** @deprecated Use scene. */ get cena(): THREE.Object3D<THREE.Object3DEventMap>;
     /** @deprecated Use levels. */ get niveis(): {
-        geometry: THREE.BufferGeometry<THREE.NormalBufferAttributes>;
+        geometry: THREE.BufferGeometry<THREE.NormalBufferAttributes, THREE.BufferGeometryEventMap>;
         maxDistance: number;
         shadow: boolean;
     }[];
@@ -38,7 +38,7 @@ export class LODInstances {
         m: THREE.Matrix4;
         p: THREE.Vector3;
     }[];
-    /** @deprecated Use meshes. */ get malhas(): THREE.InstancedMesh<THREE.BufferGeometry<THREE.NormalBufferAttributes>, THREE.Material | THREE.Material[], THREE.InstancedMeshEventMap>[];
+    /** @deprecated Use meshes. */ get malhas(): THREE.InstancedMesh<THREE.BufferGeometry<THREE.NormalBufferAttributes, THREE.BufferGeometryEventMap>, THREE.Material<THREE.MaterialEventMap> | THREE.Material<THREE.MaterialEventMap>[], THREE.Object3DEventMap>[];
     /** @deprecated Use add. @param {number} x @param {number} y @param {number} z @param {number} [rotY] @param {number} [scale] @returns {this} */
     adicionar(x: number, y: number, z: number, rotY?: number, scale?: number): this;
     /** @deprecated Use finalize. @returns {this} */

@@ -10,7 +10,7 @@ npm install guigo-voxel-engine three
 
 ### `three` é peerDependency (instância única)
 
-O pacote declara `three` (`^0.170.0`) como **peerDependency**: ele nunca traz o seu próprio Three.js. Isso é obrigatório — se houvesse duas cópias de `three` na aplicação, `instanceof`, materiais e geometrias deixariam de funcionar entre elas. Garanta que o projeto que usa o motor tenha **uma única** instância de `three` (verifique com `npm ls three`; em bundlers, use `resolve.dedupe: ['three']`).
+O pacote declara `three` (`>=0.170.0 <0.188.0`; testado na r170 e na r187) como **peerDependency**: ele nunca traz o seu próprio Three.js. Isso é obrigatório — se houvesse duas cópias de `three` na aplicação, `instanceof`, materiais e geometrias deixariam de funcionar entre elas. Garanta que o projeto que usa o motor tenha **uma única** instância de `three` (verifique com `npm ls three`; em bundlers, use `resolve.dedupe: ['three']`).
 
 ## Convenções
 

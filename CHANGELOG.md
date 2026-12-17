@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Aceita Three.js de 0.170 a 0.187 (`peerDependency` `>=0.170.0 <0.188.0`); desenvolvimento e testes passam a usar a r187 e `@types/three` `^0.187.0`.
+- Conferido o `onBeforeCompile` de `materials()` contra os shaders da r187: os chunks `#include <common>`, `<begin_vertex>` e `<color_fragment>` continuam existindo, nenhuma mudança de shader foi necessária. Os 73 instantâneos de geometria batem sem regravar.
+- Novo teste `testes/shader.mjs`: aplica o `onBeforeCompile` sobre `ShaderLib.physical` e `ShaderLib.basic` do Three instalado e confere cada substituição (pega o caso em que o ruído por voxel sumiria sem erro). Entra em `npm run testar`.
+
 ## 0.2.1
 
 - Licença MIT (`LICENSE` e campo `license` do `package.json`).

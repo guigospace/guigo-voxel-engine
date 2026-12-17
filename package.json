@@ -1,6 +1,6 @@
 {
   "name": "guigo-voxel-engine",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Motor voxel (Three.js) com greedy meshing, LOD e objetos de cenário.",
   "type": "module",
   "main": "src/index.js",
@@ -36,16 +36,16 @@
     "tipos"
   ],
   "scripts": {
-    "testar": "node testes/instantaneo.mjs --conferir && node testes/compativel.mjs && node testes/novos.mjs",
+    "testar": "node testes/instantaneo.mjs --conferir && node testes/compativel.mjs && node testes/novos.mjs && node testes/shader.mjs",
     "gravar": "node testes/instantaneo.mjs --gravar",
     "tipos": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "three": "^0.170.0"
+    "three": ">=0.170.0 <0.188.0"
   },
   "devDependencies": {
-    "@types/three": "^0.170.0",
-    "three": "0.170.0",
+    "@types/three": "^0.187.0",
+    "three": "0.187.0",
     "typescript": "^5.6.0"
   },
   "license": "MIT"

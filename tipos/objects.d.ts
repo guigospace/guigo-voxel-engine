@@ -16,38 +16,38 @@
  * @param {(options?: O) => ObjectParts} factory
  */
 export function defineObject<O>(factory: (options?: O) => ObjectParts): {
-    create: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes>, import("three").Material | import("three").Material[], import("three").Object3DEventMap>;
+    create: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>, import("three").Material<import("three").MaterialEventMap> | import("three").Material<import("three").MaterialEventMap>[], import("three").Object3DEventMap>;
     levels: (options?: O, list?: Array<[number, number, boolean?]>) => {
         maxDistance: number;
         shadow: boolean;
         geometry: import("three").BufferGeometry | null;
     }[];
     /** @deprecated Use create. @param {O} [options] */
-    criar: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes>, import("three").Material | import("three").Material[], import("three").Object3DEventMap>;
+    criar: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>, import("three").Material<import("three").MaterialEventMap> | import("three").Material<import("three").MaterialEventMap>[], import("three").Object3DEventMap>;
     /** @deprecated Use levels (devolve também as chaves antigas ate/sombra/geometria). @param {O} [options] @param {Array<[number, number, boolean?]>} [list] */
     niveis: (options?: O, list?: Array<[number, number, boolean?]>) => {
         ate: number;
         sombra: boolean;
-        geometria: import("three").BufferGeometry<import("three").NormalBufferAttributes>;
+        geometria: import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>;
         maxDistance: number;
         shadow: boolean;
         geometry: import("three").BufferGeometry | null;
     }[];
 };
 export function definirObjeto<O>(factory: (options?: O) => ObjectParts): {
-    create: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes>, import("three").Material | import("three").Material[], import("three").Object3DEventMap>;
+    create: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>, import("three").Material<import("three").MaterialEventMap> | import("three").Material<import("three").MaterialEventMap>[], import("three").Object3DEventMap>;
     levels: (options?: O, list?: Array<[number, number, boolean?]>) => {
         maxDistance: number;
         shadow: boolean;
         geometry: import("three").BufferGeometry | null;
     }[];
     /** @deprecated Use create. @param {O} [options] */
-    criar: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes>, import("three").Material | import("three").Material[], import("three").Object3DEventMap>;
+    criar: (options?: O) => import("three").Mesh<import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>, import("three").Material<import("three").MaterialEventMap> | import("three").Material<import("three").MaterialEventMap>[], import("three").Object3DEventMap>;
     /** @deprecated Use levels (devolve também as chaves antigas ate/sombra/geometria). @param {O} [options] @param {Array<[number, number, boolean?]>} [list] */
     niveis: (options?: O, list?: Array<[number, number, boolean?]>) => {
         ate: number;
         sombra: boolean;
-        geometria: import("three").BufferGeometry<import("three").NormalBufferAttributes>;
+        geometria: import("three").BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>;
         maxDistance: number;
         shadow: boolean;
         geometry: import("three").BufferGeometry | null;
