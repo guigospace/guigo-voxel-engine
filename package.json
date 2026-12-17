@@ -1,6 +1,6 @@
 {
   "name": "guigo-voxel-engine",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Motor voxel (Three.js) com greedy meshing, LOD e objetos de cenário.",
   "type": "module",
   "main": "src/index.js",

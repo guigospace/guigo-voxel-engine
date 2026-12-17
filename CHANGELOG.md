@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançado
+## 0.2.1
 
 - Licença MIT (`LICENSE` e campo `license` do `package.json`).
 
