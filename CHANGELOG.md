@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado
+
+- Licença MIT (`LICENSE` e campo `license` do `package.json`).
+
 ## 0.2.0
 
 ### API em inglês

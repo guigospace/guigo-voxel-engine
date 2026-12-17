@@ -111,3 +111,7 @@ npm run tipos      # regenera tipos/ com tsc
 ```
 
 Os instantâneos guardam o sha1 de `position`, `normal`, `color` e `index` de cada geometria; qualquer mudança na malha gerada (greedy meshing, quantização, cores) é detectada.
+
+## Licença
+
+MIT. Veja o arquivo [LICENSE](LICENSE).
